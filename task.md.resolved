@@ -1,0 +1,35 @@
+# Smart Local Platform - Groupe 1 Backend
+
+## Étape 1: Initialisation & Configuration
+- [x] Create Python venv and install dependencies
+- [x] Create Django project `config` and app `accounts`
+- [x] Configure [settings.py](file:///home/dev-lab/Documents/AppProject/A1/config/settings.py) (DB, DRF, JWT, CORS, AUTH_USER_MODEL)
+
+## Étape 2: Modèles
+- [x] Create [Wilaya](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#18-29) and [Commune](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#31-48) models
+- [x] Create [Role](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#54-64) model
+- [x] Create [UtilisateurManager](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#70-94) and [Utilisateur](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#96-153) (custom AbstractBaseUser)
+- [x] Create [Profil](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#159-185) model (OneToOne → Utilisateur)
+- [x] Create [HistoriqueConnexion](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#191-213) and [TokenReinitialisationMdp](file:///home/dev-lab/Documents/AppProject/A1/accounts/models.py#219-242) models
+
+## Étape 3: Serializers
+- [x] [UtilisateurSerializer](file:///home/dev-lab/Documents/AppProject/A1/accounts/serializers.py#24-36) (read)
+- [x] [RegisterSerializer](file:///home/dev-lab/Documents/AppProject/A1/accounts/serializers.py#42-84) (register + auto-create Profil)
+- [x] [CustomTokenObtainPairSerializer](file:///home/dev-lab/Documents/AppProject/A1/accounts/serializers.py#90-106) (JWT with role, nom, prenom)
+
+## Étape 4: Views & Endpoints
+- [x] `POST /api/auth/register/` (AllowAny)
+- [x] `POST /api/auth/login/` (Custom JWT)
+- [x] `GET /api/auth/me/` (IsAuthenticated)
+
+## Étape 5: Routing
+- [x] [accounts/urls.py](file:///home/dev-lab/Documents/AppProject/A1/accounts/urls.py)
+- [x] [config/urls.py](file:///home/dev-lab/Documents/AppProject/A1/config/urls.py) (include accounts + token/refresh)
+
+## Étape 6: Seed Data
+- [x] Management command [setup_initial_data.py](file:///home/dev-lab/Documents/AppProject/A1/accounts/management/commands/setup_initial_data.py)
+
+## Verification
+- [x] Run migrations successfully
+- [x] Run seed command
+- [x] Test API endpoints

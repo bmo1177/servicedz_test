@@ -1,0 +1,10 @@
+{
+  "name": "mobile-app",
+  "slug": "mobile-app",
+  "android": {
+    "package": "com.tiaretservices.app"
+  },
+  "plugins": [
+    "expo-secure-store"
+  ]
+}
